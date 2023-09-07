@@ -8,7 +8,7 @@ blobtk depth -b test/test.bam -O test/test.bed
 blobtk depth -b test/test.bam -s 1000 -O test/test.1000.bed
 ```
 
-## Python module
+## Python module
 
 ```
 from blobtk import depth
