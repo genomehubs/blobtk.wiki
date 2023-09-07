@@ -3,7 +3,6 @@ Filter files based on list of sequence names
 # Command line
 
 ```
-```
 blobtk filter --help
 
 Filter files based on list of sequence names
