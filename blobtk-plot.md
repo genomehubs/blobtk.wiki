@@ -11,7 +11,7 @@ Options:
   -d, --blobdir <BLOBDIR>
           Path to BlobDir directory
   -v, --view <VIEW>
-          View to plot [possible values: blob, cumulative, snail]
+          View to plot [possible values: blob, cumulative, legend, snail]
   -o, --output <OUTPUT>
           Output filename [default: output.svg]
   -f, --filter <FILTER>
