@@ -1,5 +1,6 @@
 # Command line
 
+```
 blobtk plot -h
 
 Process a BlobDir and produce static plots. Called as `blobtk plot`
@@ -58,3 +59,24 @@ Options:
   -h, --help
           Print help
 ```
+
+## Examples
+
+Blob plot (as png):
+
+```
+blobtk plot -v blob -d /path/to/BlobDir -o blob_plot_filename.png
+```
+
+Cumulative plot (as png):
+
+```
+blobtk plot -v cumulative -d /path/to/BlobDir -o cumulative_plot_filename.png
+```
+
+Snail plot (as svg):
+
+```
+blobtk plot -v snail -d /path/to/BlobDir -o snail_plot_filename.svg
+```
+
