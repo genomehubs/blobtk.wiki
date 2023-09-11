@@ -29,3 +29,24 @@ The python module can be installed using pip:
 ```
 pip install blobtk
 ```
+
+## Build from source
+
+First install rust if you haven't already (BlobTk requires at least rust v1.70):
+
+```
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+Then clone this repository and build BlobTk:
+
+```
+git clone https://github.com/blobtoolkit/blobtk
+cd blobtk/rust && cargo build --release
+# executable is in ./target/release/blobtk
+./target/release/blobtk plot --help
+
+# or to install into your path
+cd blobtk/rust && cargo install --path .
+blobtk plot --version
+```
