@@ -23,10 +23,17 @@ curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.7/blobtk-lin
 chmod 755 blobtk
 ```
 
-macos:
+macos (intel):
 
 ```
 curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.7/blobtk-macos-x64" > blobtk &&
+chmod 755 blobtk
+```
+
+macos (arm64):
+_N.B. binary misnamed in current release_
+```
+curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.7/blobtk-macos-amd64" > blobtk &&
 chmod 755 blobtk
 ```
 
