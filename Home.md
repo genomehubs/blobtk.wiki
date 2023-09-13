@@ -4,6 +4,14 @@ BlobTk contains a set of core functions used by BlobToolKit tools. Implemented i
 
 # Installation
 
+A conda package is available to install both the BlobTk command line tool and python package. Alternate installation methods are also available for the individual components. All options should work on both Linux and MacOS.
+
+## Conda
+
+```
+conda install -c tolkit blobtk
+```
+
 ## Command line tool
 
 The command line tool is available as a linux/macos binary from the latest release page.
@@ -11,18 +19,18 @@ The command line tool is available as a linux/macos binary from the latest relea
 linux:
 
 ```
-curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.1/blobtk-linux" > blobtk &&
+curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.7/blobtk-linux" > blobtk &&
 chmod 755 blobtk
 ```
 
 macos:
 
 ```
-curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.1/blobtk-macos" > blobtk &&
+curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.7/blobtk-macos-x64" > blobtk &&
 chmod 755 blobtk
 ```
 
-## Python module
+## Pip
 
 The python module can be installed using pip:
 
@@ -50,3 +58,11 @@ cd blobtk/rust && cargo build --release
 cd blobtk/rust && cargo install --path .
 blobtk plot --version
 ```
+
+Build the python package from source using maturin
+```
+cd blobtk/rust && maturin build --release
+```
+
+# Docker
+
