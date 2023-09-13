@@ -73,3 +73,8 @@ cd blobtk/rust && maturin build --release
 
 # Docker
 
+Blobtk can be run in a container with Docker or Singularity by pulling the [BlobTk Docker image](https://hub.docker.com/r/genomehubs/blobtk):
+
+```
+docker pull genomehubs/blobtk:latest
+```
