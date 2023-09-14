@@ -12,6 +12,8 @@ A conda package is available to install both the BlobTk command line tool and py
 conda install -c tolkit blobtk
 ```
 
+_To use the conda install on an M1/M2 (arm64) Mac, you may need to specify `conda config --set subdir osx-64` before running the above command_
+
 ## Command line tool
 
 The command line tool is available as a linux/macos binary from the latest release page.
