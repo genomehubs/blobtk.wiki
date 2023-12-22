@@ -1,6 +1,6 @@
 # Command line
 
-```
+```sh help text
 Core utilities for BlobToolKit.
 
 Usage: blobtk <COMMAND>

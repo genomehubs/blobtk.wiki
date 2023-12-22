@@ -2,7 +2,7 @@ Calculate sequencing coverage depth
 
 # Command line
 
-```
+```sh help text
 Calculate sequencing coverage depth. Called as `blobtk depth`
 
 Usage: blobtk depth [OPTIONS]
@@ -36,12 +36,14 @@ from blobtk import depth
 ## Examples
 
 Generate a bed file of coverage depths
+
 ```
 depth.bam_to_bed(bam="test/test.bam", bed="test/pytest.bed")
 depth.bam_to_bed(bam="test/test.bam", bin_size=1000, bed="test/pytest.1000.bed")
 ```
 
 Read coverage data
+
 ```
 binned_covs = depth.bam_to_depth(bam="test/test.bam")
 for cov in binned_covs:

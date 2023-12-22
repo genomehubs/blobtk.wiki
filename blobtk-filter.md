@@ -2,7 +2,7 @@ Filter files based on list of sequence names
 
 # Command line
 
-```
+```sh help text
 blobtk filter --help
 
 Filter files based on list of sequence names
@@ -24,6 +24,7 @@ Options:
 ```
 
 ## Examples
+
 ```
 blobtk filter -i test/test.list -b test/test.bam -f test/reads_1.fq.gz -r test/reads_2.fq.gz -F
 ```

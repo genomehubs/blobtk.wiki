@@ -1,6 +1,6 @@
 # Command line
 
-```
+```sh help text
 [experimental] Process a taxonomy and lookup lineages. Called as `blobtk taxonomy`
 
 Usage: blobtk taxonomy [OPTIONS]

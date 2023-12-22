@@ -20,21 +20,22 @@ The command line tool is available as a linux/macos binary from the latest relea
 
 linux:
 
-```
+```sh curl linux
 curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.7/blobtk-linux" > blobtk &&
 chmod 755 blobtk
 ```
 
 macos (intel):
 
-```
+```sh curl macos x64
 curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.7/blobtk-macos-x64" > blobtk &&
 chmod 755 blobtk
 ```
 
 macos (arm64):
 _N.B. binary misnamed in current release_
-```
+
+```sh curl macos arm64
 curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.7/blobtk-macos-amd64" > blobtk &&
 chmod 755 blobtk
 ```
@@ -69,6 +70,7 @@ blobtk plot --version
 ```
 
 Build the python package from source using maturin
+
 ```
 cd blobtk/rust && maturin build --release
 ```

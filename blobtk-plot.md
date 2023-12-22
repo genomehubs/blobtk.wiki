@@ -1,6 +1,6 @@
 # Command line
 
-```
+```sh help text
 blobtk plot -h
 
 Process a BlobDir and produce static plots. Called as `blobtk plot`
@@ -90,7 +90,7 @@ blobtk plot -v legend -d /path/to/BlobDir -o legend_filename.png
 
 #### Custom colours
 
-The default palette is the 12 class paired colour scheme from [colorbrewer2.org](https://colorbrewer2.org/#type=qualitative&scheme=Paired&n=12). The palette can be changed to an alternate pre-defined set of colours using the `--palette` option.  Custom palettes may be defined by overriding one or more hex codes at specific indices (0 to n-1) using the `--color` option (which is applied after `--palette`). The palette may be extended beyond 12 colours by setting `--cat-count` and specifying additional hex codes.
+The default palette is the 12 class paired colour scheme from [colorbrewer2.org](https://colorbrewer2.org/#type=qualitative&scheme=Paired&n=12). The palette can be changed to an alternate pre-defined set of colours using the `--palette` option. Custom palettes may be defined by overriding one or more hex codes at specific indices (0 to n-1) using the `--color` option (which is applied after `--palette`). The palette may be extended beyond 12 colours by setting `--cat-count` and specifying additional hex codes.
 
 ```
 blobtk plot ... --palette viridis --cat-count 14 --color 12=ff7001 --color 13=01ffff
