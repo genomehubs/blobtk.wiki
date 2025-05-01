@@ -1,21 +1,23 @@
 # Command line
 
 ```sh help text
-blobtk plot -h
-
 Process a BlobDir and produce static plots. Called as `blobtk plot`
 
-Usage: blobtk plot [OPTIONS] --blobdir <BLOBDIR>
+Usage: blobtk plot [OPTIONS] --blobdir <BLOBDIR> --view <VIEW>
 
 Options:
   -d, --blobdir <BLOBDIR>
           Path to BlobDir directory
   -v, --view <VIEW>
           View to plot [possible values: blob, cumulative, legend, snail]
+      --shape <SHAPE>
+          Plot shape for blob plot [possible values: circle, grid]
+  -w, --window-size <WINDOW_SIZE>
+          Window size for grid shape plot
   -o, --output <OUTPUT>
           Output filename [default: output.svg]
   -f, --filter <FILTER>
-
+          
   -s, --segments <SEGMENTS>
           Segment count for snail plot [default: 1000]
       --max-span <MAX_SPAN>
@@ -30,6 +32,8 @@ Options:
           Z-axis field for blob plot
   -c, --category <CAT_FIELD>
           Category field for blob plot
+      --synonyms <SYNONYM_FIELD>
+          Field to use for sequence identifier synonyms
       --resolution <RESOLUTION>
           Resolution for blob plot [default: 30]
       --hist-height <HIST_HEIGHT>
@@ -56,6 +60,14 @@ Options:
           Colour palette for categories [possible values: default, inverse, viridis]
       --color <COLOR>
           Individual colours to modify palette (<index>=<hexcode>)
+      --precision <PRECISION>
+          [experimental] Numerical precision when rounding for display [default: 3]
+      --rounding <ROUNDING>
+          [possible values: round, down, up]
+      --show-numbers
+          [experimental] Flag to show numbers instead of percentages in snail plot legend
+      --busco-numbers
+          [experimental] Flag to show busco numbers instead of percentages in snail plot legend
   -h, --help
           Print help
 ```
