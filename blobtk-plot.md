@@ -60,8 +60,10 @@ Options:
           Colour palette for categories [possible values: default, inverse, viridis]
       --color <COLOR>
           Individual colours to modify palette (<index>=<hexcode>)
-      --precision <PRECISION>
-          [experimental] Numerical precision when rounding for display [default: 3]
+      --significant-digits <SIGNIFICANT_DIGITS>
+          [experimental] Significant digits to use when rounding numbers for display [default: 3]
+      --decimal-precision <DECIMAL_PRECISION>
+          [experimental] Decimal precision (number of decimal places) to use when percentages for display [default: 2]
       --rounding <ROUNDING>
           [possible values: round, down, up]
       --show-numbers
