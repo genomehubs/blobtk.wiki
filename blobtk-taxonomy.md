@@ -6,13 +6,30 @@
 Usage: blobtk taxonomy [OPTIONS]
 
 Options:
-  -t, --taxdump <PATH>                     Path to backbone taxonomy file/directory
-  -f, --taxonomy-format <TAXONOMY_FORMAT>  [possible values: ncbi, gbif]
-  -r, --root-id <ROOT_TAXON_ID>            Root taxon/taxa for filtered taxonomy
-  -b, --base-id <BASE_TAXON_ID>            Base taxon for filtered taxonomy lineages
-  -O, --taxdump-out <OUT>                  Path to output filtered backbone taxonomy
-  -c, --config <CONFIG_FILE>               Path to YAML format config file
-  -h, --help                               Print help
+  -t, --taxdump <PATH>
+          Path to backbone taxonomy file/directory
+  -f, --taxonomy-format <TAXONOMY_FORMAT>
+          Format of taxonomy file [possible values: ncbi, gbif, ena, ott, genome-hubs]
+  -r, --root-id <ROOT_TAXON_ID>
+          Root taxon/taxa for filtered taxonomy
+  -l, --leaf-id <LEAF_TAXON_ID>
+          Leaf taxon/taxa for filtered taxonomy
+  -b, --base-id <BASE_TAXON_ID>
+          Base taxon for filtered taxonomy lineages
+  -O, --taxdump-out <OUT>
+          Path to output filtered backbone taxonomy
+  -c, --config <CONFIG_FILE>
+          Path to YAML format config file
+  -x, --xref-label <XREF_LABEL>
+          Label to use when setting as xref
+  -g, --genomehubs_files <GENOMEHUBS_FILES>
+          Files to match to taxIDs - Experimental
+      --api
+          [experimental] Start the taxonomy API server instead of running a one-off merge/output
+  -p, --port <PORT>
+          Port to run the API server on (if --api is set) [default: 3000]
+  -h, --help
+          Print help (see more with '--help')
 ```
 
 ## Filter a taxonomy
