@@ -102,7 +102,7 @@ blobtk taxonomy -c config.yaml
 
 Using a config file in this way allows parameters such as file location and xref label to be set on a per-file basis, which is useful when merging taxonomies, adding new taxa and matching data files to a taxonomy.
 
-# Taxonomy API
+## Taxonomy API
 
 The parsed taxonomy and name lookup can be served as an API to allow for reuse by external processes. To start the taxonomy API, define a config file like:
 
@@ -119,7 +119,7 @@ name_classes:
 xref_label: ncbi
 ```
 
-## Start the API
+### Start the API
 
 To start the taxonomy API, run
 
@@ -127,7 +127,7 @@ To start the taxonomy API, run
 blobtk taxonomy --api -c config_api.yaml --port 3000
 ```
 
-## Check API status
+### Check API status
 
 API status is reported by the `/status` endpoint. This should return `initializing` while the taxonomy is being parsed and `ready` once the lookup table has been built.
 
@@ -139,7 +139,7 @@ curl http://localhost:3001/status
 {"status":"ready"}
 ```
 
-## Validate a GenomeHubs file pair
+### Validate a GenomeHubs file pair
 
 A GenomeHubs YAML/TSV file pair can be validated against the `/validate` endpoint. Validation includes name matching and exception file creation. The file pair to be validated must be present on a disk that can be directly accessed by the API.
 
