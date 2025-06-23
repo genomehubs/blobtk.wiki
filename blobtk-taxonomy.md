@@ -102,6 +102,65 @@ blobtk taxonomy -c config.yaml
 
 Using a config file in this way allows parameters such as file location and xref label to be set on a per-file basis, which is useful when merging taxonomies, adding new taxa and matching data files to a taxonomy.
 
+# Taxonomy API
+
+The parsed taxonomy and name lookup can be served as an API to allow for reuse by external processes. To start the taxonomy API, define a config file like:
+
+config_api.yaml
+```
+path: taxdump/ncbi
+taxonomy_format: ncbi
+root_taxon_id:
+  - 1
+base_taxon_id: 1
+name_classes:
+  - scientific name
+  - synonym
+xref_label: ncbi
+```
+
+## Start the API
+
+To start the taxonomy API, run
+
+```
+blobtk taxonomy --api -c config_api.yaml --port 3000
+```
+
+## Check API status
+
+API status is reported by the `/status` endpoint. This should return `initializing` while the taxonomy is being parsed and `ready` once the lookup table has been built.
+
+```
+curl http://localhost:3001/status
+{"status":"initializing"}
+
+curl http://localhost:3001/status
+{"status":"ready"}
+```
+
+## Validate a GenomeHubs file pair
+
+A GenomeHubs YAML/TSV file pair can be validated against the `/validate` endpoint. Validation includes name matching and exception file creation. The file pair to be validated must be present on a disk that can be directly accessed by the API.
+
+```
+curl -X POST http://localhost:3001/validate \
+  -H "Content-Type: application/json" \
+  -d '{"file_path": "ATTR_assembly.types.yaml"}'
+```
+
+The response will either be OK:
+```
+{"valid":true,"message":"OK"}
+```
+
+or an error message:
+```
+{"valid":false,"message":"SerdeError(\"/Users/rchallis/projects/genomehubs/goat-data/sources/assembly-data/ATTR_assembly.types.yaml attributes.qv_score.constraint: unknown field `type`, expected one of `enum`, `len`, `max`, `min` at line 305 column 7\")"}
+```
+
+This status reflects whether the YAML itself adheres to the schema. Individual rows/values may still fail validation and these will be shown in an `exceptions` directory alongside the YAML file being validated.
+
 # Fetch source taxonomy files
 
 The following commands can be used to fetch the source taxonomy files used in the examples above.
