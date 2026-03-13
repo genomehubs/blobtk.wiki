@@ -2,42 +2,23 @@
 
 BlobTk contains a set of core functions used by BlobToolKit tools. Implemented in Rust, these functions are intended to be accessible from the command line, as python modules and will include web assembly code for use in javascript.
 
+# Command docs
+
+- [blobtk overview](blobtk)
+- [blobtk plot](blobtk-plot)
+- [blobtk snail](blobtk-snail)
+- [blobtk filter](blobtk-filter)
+- [blobtk depth](blobtk-depth)
+- [blobtk taxonomy](blobtk-taxonomy)
+
 # Installation
 
-A conda package is available to install both the BlobTk command line tool and python package. Alternate installation methods are also available for the individual components. All options should work on both Linux and MacOS.
+A conda package is available to install the BlobTk command line tool and python package. Alternate installation methods are also available for individual components.
 
 ## Conda
 
 ```
-conda install -c tolkit blobtk
-```
-
-_To use the conda install on an M1/M2 (arm64) Mac, you may need to specify `conda config --env --set subdir osx-64` before running the above command_
-
-## Command line tool
-
-The command line tool is available as a linux/macos binary from the latest release page.
-
-linux:
-
-```sh curl linux
-curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.7/blobtk-linux" > blobtk &&
-chmod 755 blobtk
-```
-
-macos (intel):
-
-```sh curl macos x64
-curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.7/blobtk-macos-x64" > blobtk &&
-chmod 755 blobtk
-```
-
-macos (arm64):
-_N.B. binary misnamed in current release_
-
-```sh curl macos arm64
-curl -Ls "https://github.com/blobtoolkit/core/releases/download/0.4.7/blobtk-macos-amd64" > blobtk &&
-chmod 755 blobtk
+conda install tolkit::blobtk
 ```
 
 ## Pip
@@ -46,6 +27,34 @@ The python module can be installed using pip:
 
 ```
 pip install blobtk
+```
+
+## Command line binary
+
+Prebuilt Linux/macOS binaries are published on each GitHub release:
+
+[https://github.com/blobtoolkit/blobtk/releases/latest](https://github.com/blobtoolkit/blobtk/releases/latest)
+
+With GitHub CLI, you can download assets directly, e.g.:
+
+```sh
+gh release download --repo blobtoolkit/blobtk --pattern 'blobtk-*'
+```
+
+## Docker / Singularity
+
+BlobTk can be run in a container by pulling the Docker image:
+
+```sh
+docker pull genomehubs/blobtk:latest
+docker run --rm genomehubs/blobtk blobtk --version
+```
+
+Singularity/Apptainer can pull from the same Docker image:
+
+```sh
+singularity pull blobtk.sif docker://genomehubs/blobtk:latest
+singularity exec blobtk.sif blobtk --version
 ```
 
 ## Build from source
@@ -73,12 +82,4 @@ Build the python package from source using maturin
 
 ```
 cd blobtk/rust && maturin build --release
-```
-
-# Docker
-
-Blobtk can be run in a container with Docker or Singularity by pulling the [BlobTk Docker image](https://hub.docker.com/r/genomehubs/blobtk):
-
-```
-docker pull genomehubs/blobtk:latest
 ```
